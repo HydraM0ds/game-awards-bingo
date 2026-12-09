@@ -14,7 +14,7 @@
    LAYOUT: modest title, card centred, controls and log below; stacks naturally on phones. */
 :root{color-scheme:light dark;
  --bg:light-dark(#eef0f6,#0b1020);--ink:light-dark(#121528,#eef0f8);--muted:light-dark(#5a5f78,#9aa1bd);
- --card:light-dark(#ffffff,#f7f4ec);--cardink:#14172a;--line:#d9d4c6;
+ --card:light-dark(#ffffff,#141a33);--cardink:light-dark(#14172a,#eef0f8);--line:light-dark(#d9d4c6,#2e3660);--sqbg:light-dark(#fff,#1c2344);--sqhover:light-dark(#a8a08a,#5a6499);--headink:light-dark(#1c2350,#c3cbf5);
  --dab:#ff3d5a;--dab2:#ff7a45;--free:#1c2350}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -26,12 +26,12 @@ h1{font:400 clamp(32px,6vw,52px)/1.05 "Archivo Black",Impact,sans-serif;margin:0
 .card{background:var(--card);color:var(--cardink);border-radius:18px;padding:clamp(10px,2vw,18px);
  box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);max-width:720px;margin:0 auto}
 .head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:6px}
-.head span{font:400 clamp(22px,5vw,40px)/1 "Archivo Black",sans-serif;text-align:center;color:var(--free);padding:4px 0}
+.head span{font:400 clamp(22px,5vw,40px)/1 "Archivo Black",sans-serif;text-align:center;color:var(--headink);padding:4px 0}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.sq{position:relative;aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--cardink);
+.sq{position:relative;aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;background:var(--sqbg);color:var(--cardink);
  font:600 clamp(10.5px,1.9vw,14px)/1.2 Inter,sans-serif;padding:6px;display:flex;align-items:center;justify-content:center;
  text-align:center;cursor:pointer;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
-.sq:hover{border-color:#a8a08a}
+.sq:hover{border-color:var(--sqhover)}
 .sq:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
 .sq span{position:relative;z-index:1}
 .sq::after{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;
