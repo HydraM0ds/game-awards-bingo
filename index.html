@@ -56,6 +56,17 @@ button.b:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
 .banner.go{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .note{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+.editor{max-width:720px;margin:24px auto 0;background:light-dark(#fff,#151b33);border-radius:16px;padding:clamp(14px,3vw,24px);
+ box-shadow:0 0 0 1px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.editor[hidden]{display:none}
+.editor h2{font:400 24px/1.1 "Archivo Black",sans-serif;margin:0 0 4px}
+.editor p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 14px}
+.fields label{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--muted)}
+.fields input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid light-dark(#cfd3e0,#39406a);
+ background:light-dark(#f7f8fc,#0e1328);color:var(--ink);width:100%}
+.fields input:focus-visible{outline:3px solid var(--dab);outline-offset:1px;border-color:transparent}
+.editor .bar{justify-content:flex-start}
 @media (prefers-reduced-motion:reduce){.sq::after{transition:none}.banner.go{animation:none}}
 @media(max-width:600px){.grid,.head{gap:4px}.sq{padding:3px;border-radius:7px}}
 </style>
@@ -69,7 +80,13 @@ button.b:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
   <div class="head" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
   <div class="grid" id="grid" role="grid"></div>
  </section>
- <div class="bar"><button class="b p" id="shuffle">Shuffle</button><button class="b" id="theme">Theme: Auto</button></div>
+ <div class="bar"><button class="b p" id="shuffle">Shuffle</button><button class="b" id="theme">Theme: Auto</button><button class="b" id="edit" aria-expanded="false" aria-controls="editor">Edit squares</button></div>
+ <form class="editor" id="editor" hidden>
+  <h2>Edit squares</h2>
+  <p>Squares are listed in the order they sit on your card, row by row. Leave a box empty to bring back the original square. Changed squares lose their mark.</p>
+  <div class="fields" id="fields"></div>
+  <div class="bar"><button class="b p" type="submit">Save squares</button><button class="b" type="button" id="cancel">Cancel</button><button class="b" type="button" id="reset">Reset all to original</button></div>
+ </form>
 </main>
 
 <script>
@@ -81,6 +98,8 @@ const POOL=[
 "RE9 DLC or Code: Veronica / Wesker reveal","Gooner game","\"Indie\" studio with 100+ staff","Winner gets played off mid-speech","Capcom sweep (wins 3 awards)",
 "Muppets appearance","GTA 6 doesn't win GOTY","Trailer ends with a 2028 or later date","Musical performance longer than 5 minutes","Palworld-style anime ripoff game"
 ];
+const DEF=POOL.slice(),SK='tga-squares-v1';
+try{const c=JSON.parse(localStorage.getItem(SK));if(Array.isArray(c)&&c.length===25)c.forEach((t,i)=>{if(typeof t==='string'&&t.trim())POOL[i]=t.trim().slice(0,120)})}catch(e){}
 const $=id=>document.getElementById(id);
 const K='tga-group-bingo-v1';
 const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}
@@ -124,6 +143,23 @@ $('theme').addEventListener('click',()=>{mode=MODES[(MODES.indexOf(mode)+1)%3];
 showMode();
 addEventListener('hashchange',()=>{hist=[];st=load();save();render()});
 
+const COLS='BINGO';
+function openEditor(){
+ const f=$('fields');f.textContent='';
+ st.cells.forEach((c,pos)=>{const l=document.createElement('label'),tag=document.createElement('span'),inp=document.createElement('input');
+  tag.textContent=COLS[pos%5]+(Math.floor(pos/5)+1);inp.value=POOL[c];inp.placeholder=DEF[c];inp.maxLength=120;inp.dataset.c=c;inp.id='sq-'+c;
+  l.append(tag,inp);f.append(l)});
+ $('editor').hidden=false;$('edit').setAttribute('aria-expanded','true');f.querySelector('input').focus();
+}
+function closeEditor(){$('editor').hidden=true;$('edit').setAttribute('aria-expanded','false');$('edit').focus()}
+$('edit').addEventListener('click',()=>$('editor').hidden?openEditor():closeEditor());
+$('cancel').addEventListener('click',closeEditor);
+$('reset').addEventListener('click',()=>{$('fields').querySelectorAll('input').forEach(i=>i.value=DEF[+i.dataset.c])});
+$('editor').addEventListener('submit',e=>{e.preventDefault();
+ $('fields').querySelectorAll('input').forEach(i=>{const c=+i.dataset.c,t=i.value.trim()||DEF[c];
+  if(t!==POOL[c]){POOL[c]=t;const pos=st.cells.indexOf(c);if(pos>-1)st.marks[pos]=false}});
+ try{localStorage.setItem(SK,JSON.stringify(POOL.map((t,i)=>t===DEF[i]?'':t)))}catch(e){}
+ hist=[];save();render();closeEditor()});
 st=load();setHash();save();render();
 }
 </script>
