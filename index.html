@@ -5,70 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Awards Bingo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Narrow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: party game for a live broadcast night, playful but tidy.
-   IDEA: a wishlist bingo card under a stage spotlight; you mark squares with a dauber.
-   PICTURE: the 5x5 card itself, large, with ink-blot daubs.
-   COLOUR and TYPE: stage-dark ground, paper card, hot coral dauber ink; Archivo Black + Inter.
-   LAYOUT: modest title, card centred, controls and log below; stacks naturally on phones. */
+/* VOICE: a printed party ticket handed round on the night; loud, homemade, a bit scrappy.
+   IDEA: a cheap paper bingo ticket from a bingo hall, with a thick black rule and a red header strip.
+   PICTURE: the 5x5 ticket itself, hard-edged, sharing ruled lines, a flat black drop shadow.
+   COLOUR and TYPE: dauber yellow page, black ink, bingo red; Alfa Slab One for headings, Archivo Narrow for squares.
+   LAYOUT: title, ticket, a row of boxy buttons, editor below when open. */
 :root{color-scheme:light dark;
- --bg:light-dark(#eef0f6,#0b1020);--ink:light-dark(#121528,#eef0f8);--muted:light-dark(#5a5f78,#9aa1bd);
- --card:light-dark(#ffffff,#141a33);--cardink:light-dark(#14172a,#eef0f8);--line:light-dark(#d9d4c6,#2e3660);--sqbg:light-dark(#fff,#1c2344);--sqhover:light-dark(#a8a08a,#5a6499);--headink:light-dark(#1c2350,#c3cbf5);
- --dab:#ff3d5a;--dab2:#ff7a45;--free:#1c2350}
+ --bg:light-dark(#ffcc33,#17161c);--ink:light-dark(#111,#f2f0ea);--muted:light-dark(#3d3a2c,#a9a6b4);
+ --card:light-dark(#fff,#232229);--cardink:light-dark(#111,#f2f0ea);--rule:light-dark(#111,#0b0b0e);
+ --line:light-dark(#111,#3c3a45);--sqbg:light-dark(#fff,#232229);--sqhover:light-dark(#fff4c7,#2d2c36);
+ --red:#d62839;--red2:#9e1325;--shadow:light-dark(#111,#000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
- background-image:radial-gradient(ellipse 60% 45% at 50% 0%,light-dark(#ffffff,#2a3366) 0%,transparent 70%);min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo Narrow","Arial Narrow",sans-serif;overflow-x:clip;min-height:100vh}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:900px;margin:0 auto}
-h1{font:400 clamp(32px,6vw,52px)/1.05 "Archivo Black",Impact,sans-serif;margin:0 0 8px;text-wrap:balance;text-align:center}
-.sub{color:var(--muted);text-align:center;margin:0 auto 24px;max-width:60ch}
-.card{background:var(--card);color:var(--cardink);border-radius:18px;padding:clamp(10px,2vw,18px);
- box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);max-width:720px;margin:0 auto}
-.head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:6px}
-.head span{font:400 clamp(22px,5vw,40px)/1 "Archivo Black",sans-serif;text-align:center;color:var(--headink);padding:4px 0}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.sq{position:relative;aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;background:var(--sqbg);color:var(--cardink);
- font:600 clamp(10.5px,1.9vw,14px)/1.2 Inter,sans-serif;padding:6px;display:flex;align-items:center;justify-content:center;
+h1{font:400 clamp(32px,6.5vw,54px)/1.02 "Alfa Slab One",Rockwell,serif;margin:0 0 22px;text-wrap:balance;text-align:center}
+.card{background:var(--card);color:var(--cardink);border:3px solid var(--rule);box-shadow:7px 7px 0 var(--shadow);
+ max-width:720px;margin:0 auto;transform:rotate(-.6deg)}
+.head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--red);border-bottom:3px solid var(--rule)}
+.head span{font:400 clamp(24px,5.5vw,44px)/1 "Alfa Slab One",serif;text-align:center;color:#fff;padding:8px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line)}
+.sq{position:relative;aspect-ratio:1;border:0;border-radius:0;background:var(--sqbg);color:var(--cardink);
+ font:600 clamp(11px,2vw,15px)/1.15 "Archivo Narrow",sans-serif;padding:6px;display:flex;align-items:center;justify-content:center;
  text-align:center;cursor:pointer;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
-.sq:hover{border-color:var(--sqhover)}
-.sq:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
+.sq:hover{background:var(--sqhover)}
+.sq:focus-visible{outline:3px solid var(--red);outline-offset:-5px}
 .sq span{position:relative;z-index:1}
-.sq::after{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;
- background:radial-gradient(circle at 35% 30%,var(--dab2),var(--dab) 60%);opacity:0;transform:scale(.4) rotate(-20deg);
- transition:transform .22s cubic-bezier(.3,1.6,.5,1),opacity .15s;mix-blend-mode:multiply}
-.sq[aria-pressed=true]::after{opacity:.78;transform:scale(1) rotate(var(--r,8deg))}
-.sq.free{background:var(--free);color:#fff;border-color:var(--free);font-family:"Archivo Black",sans-serif;cursor:default}
-.sq.free::after{display:none}
-.sq::after{display:none}
-.sq[aria-pressed=true]{background:#e01e45;border-color:#e01e45;color:#fff;transition:background .15s}
-.sq[aria-pressed=true]:hover{border-color:#c8102e}
-.sq.win{background:#c8102e;border-color:#8f0a20}
-.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px auto 0;max-width:720px}
-button.b{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;
- background:transparent;color:var(--ink);cursor:pointer}
-button.b.p{background:var(--dab);border-color:var(--dab);color:#fff}
-button.b:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
-.stat{text-align:center;margin:16px 0 0;color:var(--muted);min-height:1.5em}
-.stat b{color:var(--ink)}
-.banner{font:400 clamp(28px,6vw,44px)/1 "Archivo Black",sans-serif;color:var(--dab);text-align:center;margin:18px 0 0;
- min-height:1em;letter-spacing:.02em}
-.banner.go{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-.note{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
-.editor{max-width:720px;margin:24px auto 0;background:light-dark(#fff,#151b33);border-radius:16px;padding:clamp(14px,3vw,24px);
- box-shadow:0 0 0 1px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.sq[aria-pressed=true]{background:var(--red);color:#fff}
+.sq.win{background:repeating-linear-gradient(-45deg,var(--red) 0 9px,var(--red2) 9px 18px);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.sq[aria-pressed=true]:focus-visible{outline-color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px auto 0;max-width:720px}
+button.b{font:700 17px "Archivo Narrow",sans-serif;min-height:44px;padding:0 18px;border-radius:0;border:2px solid var(--rule);
+ background:var(--card);color:var(--cardink);cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+button.b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+button.b.p{background:var(--red);color:#fff}
+button.b:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.editor{max-width:720px;margin:30px auto 0;background:var(--card);color:var(--cardink);border:3px solid var(--rule);
+ box-shadow:7px 7px 0 var(--shadow);padding:clamp(14px,3vw,24px)}
 .editor[hidden]{display:none}
-.editor h2{font:400 24px/1.1 "Archivo Black",sans-serif;margin:0 0 4px}
-.editor p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.editor h2{font:400 26px/1.1 "Alfa Slab One",serif;margin:0 0 4px}
+.editor p{margin:0 0 16px;color:light-dark(#4a4a4a,#a9a6b4);font-size:15px}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 14px}
-.fields label{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--muted)}
-.fields input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid light-dark(#cfd3e0,#39406a);
- background:light-dark(#f7f8fc,#0e1328);color:var(--ink);width:100%}
-.fields input:focus-visible{outline:3px solid var(--dab);outline-offset:1px;border-color:transparent}
-.editor .bar{justify-content:flex-start}
-@media (prefers-reduced-motion:reduce){.sq::after{transition:none}.banner.go{animation:none}}
-@media(max-width:600px){.grid,.head{gap:4px}.sq{padding:3px;border-radius:7px}}
+.fields label{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:center;gap:8px;font:700 14px "Archivo Narrow",sans-serif}
+.fields input{font:16px "Archivo Narrow",sans-serif;min-height:44px;padding:0 10px;border-radius:0;border:2px solid var(--line);
+ background:var(--sqbg);color:var(--cardink);width:100%}
+.fields input:focus-visible{outline:3px solid var(--red);outline-offset:0;border-color:var(--rule)}
+.editor .bar{justify-content:flex-start;margin-top:20px}
+@media(max-width:600px){.sq{padding:3px}.card{box-shadow:5px 5px 0 var(--shadow)}}
+@media (prefers-reduced-motion:reduce){button.b:active{transform:none}}
 </style>
 <script>try{const t=localStorage.getItem('tga-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
