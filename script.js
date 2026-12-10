@@ -1,12 +1,3 @@
-// Game Awards Bingo
-//
-// The card has 25 squares. The middle square always stays in the middle;
-// Shuffle mixes the other 24. Marks, layout, edited squares and theme are
-// saved in this browser's localStorage. A layout can be shared with a
-// "#card<number>" link, where the number is the shuffle seed (0 = original).
-
-// ---------- Theme (runs before the page paints, to avoid a flash) ----------
-
 const THEME_KEY = 'tga-theme';
 const THEMES = ['auto', 'light', 'dark'];
 
@@ -15,18 +6,16 @@ function readStorage(key) {
 }
 
 function writeStorage(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ }
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 }
-
-// The theme is stored as a plain word ("auto", "light" or "dark"), not JSON.
 function readTheme() {
   let saved = null;
-  try { saved = localStorage.getItem(THEME_KEY); } catch { /* storage unavailable */ }
+  try { saved = localStorage.getItem(THEME_KEY); } catch {}
   return THEMES.includes(saved) ? saved : 'auto';
 }
 
 function saveTheme(theme) {
-  try { localStorage.setItem(THEME_KEY, theme); } catch { /* storage unavailable */ }
+  try { localStorage.setItem(THEME_KEY, theme); } catch {}
 }
 
 function applyTheme(theme) {
@@ -36,8 +25,6 @@ function applyTheme(theme) {
 }
 
 applyTheme(readTheme());
-
-// ---------- Card ----------
 
 const DEFAULT_SQUARES = [
   'Fortnite announcement (not so Epic)',
@@ -75,24 +62,18 @@ const COLUMN_LETTERS = 'BINGO';
 
 const CARD_KEY = 'tga-group-bingo-v1';
 const SQUARES_KEY = 'tga-squares-v1';
-
-// Every row, column and both diagonals, as lists of cell positions.
 const LINES = (() => {
   const range = [...Array(SIZE).keys()];
   const lines = [];
   for (const i of range) {
-    lines.push(range.map(j => i * SIZE + j)); // row
-    lines.push(range.map(j => j * SIZE + i)); // column
+    lines.push(range.map(j => i * SIZE + j));
+    lines.push(range.map(j => j * SIZE + i));
   }
   lines.push(range.map(i => i * SIZE + i));
   lines.push(range.map(i => i * SIZE + (SIZE - 1 - i)));
   return lines;
 })();
-
-// Square texts, indexed like DEFAULT_SQUARES, with any saved edits applied.
 const squares = loadSquares();
-
-// Current card: seed, cells (square index at each position) and marks.
 let card;
 
 function loadSquares() {
@@ -109,11 +90,8 @@ function loadSquares() {
 }
 
 function saveSquares() {
-  // Store only edited squares, so changing a default later still reaches players.
   writeStorage(SQUARES_KEY, squares.map((text, i) => (text === DEFAULT_SQUARES[i] ? '' : text)));
 }
-
-// Small seeded random number generator (mulberry32), so a seed always gives the same layout.
 function seededRandom(seed) {
   let a = seed >>> 0;
   return () => {
@@ -123,8 +101,6 @@ function seededRandom(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-// Returns the square index for each of the 25 positions. Seed 0 is the original order.
 function deal(seed) {
   const order = [...Array(CELLS).keys()].filter(i => i !== CENTER);
   if (seed) {
@@ -164,7 +140,7 @@ function saveCard() {
 }
 
 function updateHash() {
-  try { history.replaceState(null, '', '#card' + card.seed); } catch { /* not allowed here */ }
+  try { history.replaceState(null, '', '#card' + card.seed); } catch {}
 }
 
 function render() {
@@ -183,8 +159,6 @@ function render() {
     return button;
   }));
 }
-
-// ---------- Square editor ----------
 
 function openEditor() {
   const fields = document.getElementById('fields');
@@ -220,7 +194,7 @@ function saveEditor(event) {
     const text = input.value.trim() || DEFAULT_SQUARES[squareIndex];
     if (text !== squares[squareIndex]) {
       squares[squareIndex] = text;
-      card.marks[card.cells.indexOf(squareIndex)] = false; // a changed square starts unmarked
+      card.marks[card.cells.indexOf(squareIndex)] = false;
     }
   }
   saveSquares();
@@ -234,8 +208,6 @@ function resetEditor() {
     input.value = DEFAULT_SQUARES[Number(input.dataset.square)];
   }
 }
-
-// ---------- Start up ----------
 
 function showTheme(theme) {
   document.getElementById('theme').textContent = 'Theme: ' + theme[0].toUpperCase() + theme.slice(1);
