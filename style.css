@@ -1,0 +1,240 @@
+/* Game Awards Bingo: styled like a printed paper bingo ticket. */
+
+/* ---------- Colours and theme ---------- */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffcc33, #17161c);
+  --ink: light-dark(#111, #f2f0ea);
+  --card: light-dark(#fff, #232229);
+  --card-ink: light-dark(#111, #f2f0ea);
+  --card-muted: light-dark(#4a4a4a, #a9a6b4);
+  --rule: light-dark(#111, #0b0b0e);
+  --line: light-dark(#111, #3c3a45);
+  --square-hover: light-dark(#fff4c7, #2d2c36);
+  --shadow: light-dark(#111, #000);
+  --red: #d62839;
+  --red-dark: #9e1325;
+
+  --font-heading: "Alfa Slab One", Rockwell, serif;
+  --font-body: "Archivo Narrow", "Arial Narrow", sans-serif;
+}
+
+/* The Theme button sets data-theme; without it the device setting is used. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-body);
+  overflow-x: clip;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) max(5vw, 16px);
+}
+
+h1 {
+  margin: 0 0 22px;
+  font: 400 clamp(32px, 6.5vw, 54px)/1.02 var(--font-heading);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Bingo card ---------- */
+
+.card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  color: var(--card-ink);
+  border: 3px solid var(--rule);
+  box-shadow: 7px 7px 0 var(--shadow);
+  transform: rotate(-0.6deg);
+}
+
+.letters,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.letters {
+  background: var(--red);
+  border-bottom: 3px solid var(--rule);
+}
+
+.letters span {
+  padding: 8px 0 6px;
+  color: #fff;
+  font: 400 clamp(24px, 5.5vw, 44px)/1 var(--font-heading);
+  text-align: center;
+}
+
+/* The 2px gap shows the grid's background through, drawing the ruled lines. */
+.grid {
+  gap: 2px;
+  background: var(--line);
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 0;
+  border-radius: 0;
+  background: var(--card);
+  color: var(--card-ink);
+  font: 600 clamp(11px, 2vw, 15px)/1.15 var(--font-body);
+  text-align: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  cursor: pointer;
+}
+
+.square:hover { background: var(--square-hover); }
+
+.square:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -5px;
+}
+
+.square[aria-pressed="true"] {
+  background: var(--red);
+  color: #fff;
+}
+
+.square[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+
+/* Squares that complete a row, column or diagonal. */
+.square.win {
+  background: repeating-linear-gradient(-45deg, var(--red) 0 9px, var(--red-dark) 9px 18px);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Buttons ---------- */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 720px;
+  margin: 30px auto 0;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--card-ink);
+  font: 700 17px var(--font-body);
+  box-shadow: 3px 3px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ---------- Square editor ---------- */
+
+.editor {
+  max-width: 720px;
+  margin: 30px auto 0;
+  padding: clamp(14px, 3vw, 24px);
+  background: var(--card);
+  color: var(--card-ink);
+  border: 3px solid var(--rule);
+  box-shadow: 7px 7px 0 var(--shadow);
+}
+
+.editor[hidden] { display: none; }
+
+.editor h2 {
+  margin: 0 0 4px;
+  font: 400 26px/1.1 var(--font-heading);
+}
+
+.editor p {
+  margin: 0 0 16px;
+  color: var(--card-muted);
+  font-size: 15px;
+}
+
+.editor .buttons {
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 8px 14px;
+}
+
+.fields label {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font: 700 14px var(--font-body);
+}
+
+.fields input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--card-ink);
+  font: 16px var(--font-body);
+}
+
+.fields input:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 0;
+  border-color: var(--rule);
+}
+
+/* ---------- Small screens and reduced motion ---------- */
+
+@media (max-width: 600px) {
+  .square { padding: 3px; }
+  .card { box-shadow: 5px 5px 0 var(--shadow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}
